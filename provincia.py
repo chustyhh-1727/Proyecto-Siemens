@@ -1,3 +1,7 @@
+import json
+import pandas as pd
+
+
 from enum import Enum
 
 
@@ -28,3 +32,21 @@ class Provincia(Enum):
     SANTIAGO_DEL_ESTERO = "santiago_del_estero_capital"
     TIERRA_DEL_FUEGO = "ushuaia"
     TUCUMAN = "san_miguel_de_tucuman"
+
+    
+
+
+def provincia_del_mes(provincia_buscada, mes_buscado):
+    df = pd.read_csv("data.csv")
+    df["provincia_limpia"] = df["geojson"].apply(
+        lambda x: json.loads(x)["provincia"]
+    )
+    fila = df[df["provincia_limpia"] == provincia_buscada]
+
+    if not fila.empty:
+        return fila[mes_buscado].sum()
+    else:
+        return 0
+
+
+
